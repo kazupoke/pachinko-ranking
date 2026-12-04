@@ -1,10 +1,11 @@
 name: Update Ranking
 
+# 2026-12-05 停止: hall-navi が GitHub Actions のデータセンターIPを 2026-11-25 から全件 403 で弾くようになり、
+# このジョブは毎日「イベントなし」の空ページを作って push するだけになっていた。
+# イベント収集は宅内の NitoTool_PachiData（collectors/hallnavi.py が VPN 経由で取得→ローカルのビューアに表示）へ移管し、
+# この公開サイトは閉鎖方針（KAZU さん）。毎日の自動実行(schedule)は止める。手動実行(workflow_dispatch)だけ残す。
 on:
-  schedule:
-    # 毎日 午前7時(JST) = 22:00 UTC(前日)
-    - cron: '0 22 * * *'
-  workflow_dispatch: # 手動実行も可能
+  workflow_dispatch: # 手動実行のみ（自動実行は停止）
 
 jobs:
   scrape:
